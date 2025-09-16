@@ -119,6 +119,103 @@ Tuples = {} = Array with spezial index
 `iex(22)> colors = [{:primary, "yellow"}, {:primary, "blue"}]` this also works is importet for database quarys
 
 ---
-# Elixir Phoenix Framework
-Init new Project:
-`mix new [PROJECT_NAME]`
+
+Struct => short for Structure ?? like a Interface in TS ??
+Define a struct with:
+
+defmodule <mainModul>.<subModul> do
+            proparty: value
+  defstruct hex: nil
+end
+
+Create a struct in the REPL
+`iex(3)> %Identicon.Image{}` - %ModuleName{}
+`%Identicon.Image{hex: nil}`
+
+
+`iex(12)> Identicon.hash_input "Georg"`
+```
+%Identicon.Image{
+  hex: [219, 169, 10, 70, 228, 120, 137, 77, 123, 176, 243, 116, 139, 129, 226,
+   39]
+}
+```
+
+Give mit the first 3 values, _tail say i know there are more values but i dont care about.
+`[r , g, b | _tail] = binary_list`
+
+```
+  def mirror_row(row) do
+    # [145, 46, 200]
+    [first, second | _tail] = row # pattern matching [145, 46]
+    row ++ [second, first] # [145, 46, 200] + [46, 145]
+    # [145, 46, 200, 46, 145]
+  end
+```
+
+`|> Enum.map(&mirror_row/1)`
+& => say input is a function
+/1 => is a function with 1 arg
+
+iex(13)> Identicon.main("example")
+[
+  {26, 0},
+  {121, 1},
+  {164, 2},
+  {121, 3},
+  {26, 4},
+  {214, 5},
+  {13, 6},
+  {230, 7},
+  {13, 8},
+  {214, 9},
+  {113, 10},
+  {142, 11},
+  {142, 12},
+  {142, 13},
+  {113, 14},
+  {91, 15},
+  {50, 16},
+  {110, 17},
+  {50, 18},
+  {91, 19},
+  {51, 20},
+  {138, 21},
+  {229, 22},
+  {138, 23},
+  {51, 24}
+]
+
+
+%Identicon.Image{
+  hex: [26, 121, 164, 214, 13, 230, 113, 142, 142, 91, 50, 110, 51, 138, 229,
+   51],
+  color: {26, 121, 164},
+  grid: [
+    {26, 0},
+    {121, 1},
+    {164, 2},
+    {121, 3},
+    {26, 4},
+    {214, 5},
+    {13, 6},
+    {230, 7},
+    {13, 8},
+    {214, 9},
+    {113, 10},
+    {142, 11},
+    {142, 12},
+    {142, 13},
+    {113, 14},
+    {91, 15},
+    {50, 16},
+    {110, 17},
+    {50, 18},
+    {91, 19},
+    {51, 20},
+    {138, 21},
+    {229, 22},
+    {138, 23},
+    {51, 24}
+  ]
+}
