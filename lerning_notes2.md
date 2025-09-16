@@ -122,5 +122,3 @@ Tuples = {} = Array with spezial index
 # Elixir Phoenix Framework
 Init new Project:
 `mix new [PROJECT_NAME]`
-
-`mix new identicon`
