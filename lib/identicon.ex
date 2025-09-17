@@ -1,4 +1,12 @@
 defmodule Identicon do
+
+  @doc """
+  Requires a string as an input argument and creates an identicon in the “/output” folder.
+  ## Examples:
+
+      iex(2)> Identicon.main "banana"
+      :ok
+  """
   def main(input) do
     input
     |> hash_input
@@ -7,29 +15,45 @@ defmodule Identicon do
     |> filter_odd_squares
     |> build_pixel_map
     |> draw_image
-    |> save_image(input) # input is arg2, the frist arg1 can from the pipe
+    |> save_image(input)
   end
 
-  def save_image(image, input) do
-    File.write("#{input}.png", image)
+  # Save the image as a PNG file on the hard drive under /output/*.png with the specified input name.
+  def save_image(args, input) when is_list(args) do
+    output = "output/#{input}.png"
+    {out, status} = System.cmd("magick", args ++ [output])
+
+    if status == 0 do
+      :ok
+    else
+      raise "ImageMagick failed (status #{status}). Output:\n#{out}"
+    end
   end
 
-  def draw_image(%Identicon.Image{color: color ,pixel_map: pixel_map}) do
-    image = :egd.create(250, 250) #:egd Erlang Graphical Drawer
-    fill = :egd.color(color)
 
-    Enum.each(pixel_map, fn({start, stop})->
-      :egd.filledRectangle(image, start, stop, fill)
-    end)
+  @doc """
+  Create an image from the specified pixal_map and color.
+  """
+  def draw_image(%Identicon.Image{color: {r, g, b}, pixel_map: pixel_map}) do
+    base_args = [
+      "-size", "250x250",
+      "xc:white",
+      "-stroke", "none",
+      "-fill", "rgb(#{r},#{g},#{b})"
+    ]
 
-    :egd.render(image)
+    draws =
+      Enum.flat_map(pixel_map, fn {{x1, y1}, {x2, y2}} ->
+        ["-draw", "rectangle #{x1},#{y1} #{x2},#{y2}"]
+      end)
+
+    base_args ++ draws
   end
 
+  @doc """
+  Create a map to draw a image with squares, map size of hight/width = 250px/250px and a square size of hight/with = 50px/50px
+  """
   def build_pixel_map(%Identicon.Image{grid: grid} = image) do
-    # schleife über jedes grid element.
-    # Start/Endpunkt für jedes berechnen.
-    # image hight/width = 250px/250px
-    # squale hight/with = 50px/50px
     pixel_map = Enum.map(grid, fn({ _code, index })->
       horizontal = rem(index, 5) * 50
       vertical = div(index, 5)* 50
