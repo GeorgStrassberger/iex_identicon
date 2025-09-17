@@ -1,21 +1,39 @@
 # Identicon
 
-**TODO: Add description**
+## Requirements
+Erlang/OTP version 28
+Elixir version 1.18 musst be installst on your System
 
-## Installation
-
-If [available in Hex](https://hex.pm/docs/publish), the package can be installed
-by adding `identicon` to your list of dependencies in `mix.exs`:
-
-```elixir
-def deps do
-  [
-    {:identicon, "~> 0.1.0"}
-  ]
-end
+## Quickstart
+Clone repository
+```bash
+git clone https://github.com/GeorgStrassberger/iex_identicon.git
 ```
 
-Documentation can be generated with [ExDoc](https://github.com/elixir-lang/ex_doc)
-and published on [HexDocs](https://hexdocs.pm). Once published, the docs can
-be found at <https://hexdocs.pm/identicon>.
+Go into the project folder
+```bash
+cd ./iex_identicon
+```
 
+Run REPL to execute the programm functions
+```bash
+iex -S mix # for bash
+iex.bat -S mix # for powershell
+```
+
+Create Identicon with a input as argument, afer calling the main function in Modul Identicon
+
+Example:
+```bash
+iex> Identicon.main "banana"
+:ok
+```
+
+Exit REPL with double `ctrl + c`.
+
+Open your Identicon
+```bash
+open ./output/banana.png
+```
+
+![Identicon "banana"](output/banana.png)
